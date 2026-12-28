@@ -1,2 +1,736 @@
-# example-
-A
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فلز + فلز = ؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== أساس الصفحة (من الموقع) ===== */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Tajawal","Arial",sans-serif;background:radial-gradient(circle at 20% 10%,rgba(220,205,255,.45),transparent 28%),radial-gradient(circle at 85% 80%,rgba(190,240,235,.35),transparent 30%),#faf9fc;color:#39334b;min-height:100vh;}
+#mainPage{width:100%;padding:38px 18px 50px;}
+#homeRow{display:flex;flex-wrap:wrap;gap:18px;width:min(1100px,100%);margin:46px auto 10px;align-items:stretch}
+#homeRow>section{flex:1 1 320px;width:auto!important;margin:0!important;min-width:0}
+#homeRow .ionic-hero{height:100%}
+/* ===== أنماط البطاقات التي تعتمد عليها الأيقونة (من «فلز + لافلز») ===== */
+
+.ionic-wrap{font-family:"Tajawal","Arial",sans-serif;text-align:right;width:min(1100px,100%);margin:46px auto 10px;color:#39334b}
+.ionic-wrap *{box-sizing:border-box}
+.ionic-hero,.ionic-journey{background:linear-gradient(135deg,#fff,#f5efff 60%,#ffeaf2);border:1px solid #e4d9f4;border-radius:26px;box-shadow:0 10px 30px rgba(90,70,120,.1);padding:26px 20px;text-align:center}
+.ionic-hero h2{font-size:clamp(28px,5vw,44px);font-weight:900;background:linear-gradient(90deg,#7056a8 20%,#e9578b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+.ionic-hero p{color:#6f6779;font-size:16px;line-height:1.9;max-width:620px;margin:0 auto 18px}
+.ionic-btn{border:none;border-radius:14px;padding:13px 26px;min-height:46px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,#8c70c5,#7056a8);box-shadow:0 7px 18px rgba(112,86,168,.25);transition:.2s}
+.ionic-btn:hover:not(:disabled){transform:translateY(-2px)}
+.ionic-btn.alt{background:#f3eefb;color:#7056a8;border:1px solid #e2d8f2;box-shadow:none}
+.ionic-btn:disabled{opacity:.4;cursor:default}
+.ionic-btn:focus-visible,.ionic-opt:focus-visible{outline:3px solid #e9578b;outline-offset:2px}
+.ionic-journey[hidden],.ionic-hero[hidden]{display:none}
+.ionic-prog{margin-bottom:16px}
+.ionic-prog-txt{font-size:13px;font-weight:800;color:#7056a8;margin-bottom:7px}
+.ionic-prog-track{height:10px;border-radius:10px;background:#ece4f8;overflow:hidden}
+.ionic-prog-bar{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#7056a8,#e9578b);transition:width .4s}
+.ionic-stage{background:#fff;border:1px solid #e4d9f4;border-radius:20px;padding:20px 14px;min-height:340px;text-align:center}
+.ionic-h{color:#7056a8;font-size:22px;font-weight:900;margin-bottom:12px}
+.ionic-q{font-size:18px;font-weight:800;line-height:1.9;margin:8px 0}
+.ionic-p{color:#5f576b;font-size:15px;line-height:2;margin:8px auto;max-width:680px}
+.ionic-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ionic-pos{color:#e9578b;font-weight:900}.ionic-neg{color:#7056a8;font-weight:900}
+.ionic-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.ionic-box{border-radius:18px;padding:16px 10px;border:2px solid}
+.ionic-box.p{background:#fff0f5;border-color:#e9578b}.ionic-box.n{background:#f5efff;border-color:#7056a8}
+.ionic-box .big{font-size:44px;font-weight:900;line-height:1.1}
+.ionic-box.p .big{color:#e9578b}.ionic-box.n .big{color:#7056a8}
+.ionic-tip{background:#f8f4ff;border-radius:14px;padding:11px;color:#6f6779;font-size:14px;line-height:1.9;margin-top:8px}
+.ionic-cfg{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;font-family:Arial,sans-serif;font-size:clamp(19px,4.6vw,28px);font-weight:800;color:#4d455b;margin:14px 0}
+.ionic-cfg span{white-space:nowrap}
+.ionic-bar{color:#a48bcf;font-weight:400}
+.ionic-ul{border-left:3px solid #e9578b;border-bottom:3px solid #e9578b;padding:2px 10px 4px;display:inline-block}
+.ionic-eq{direction:ltr;font-family:Arial,sans-serif;font-size:clamp(22px,5.5vw,32px);font-weight:900;color:#4d455b;margin:12px 0}
+.ionic-svg{width:100%;max-width:560px;height:auto;display:block;margin:6px auto}
+.ionic-mv{transition:transform 1.6s ease-in-out}
+.ionic-g{transition:transform 1.4s ease-in-out}
+.ionic-fade{opacity:0;transition:opacity 1.2s ease 1s}
+.ionic-opts{display:grid;gap:10px;max-width:460px;margin:14px auto}
+.ionic-opt{border:2px solid #e2d8f2;background:#fff;border-radius:14px;padding:12px;min-height:46px;font-family:inherit;font-size:15px;font-weight:700;color:#4d455b;cursor:pointer}
+.ionic-opt:hover:not(:disabled){border-color:#b59bdd;background:#faf8ff}
+.ionic-opt.ok{background:#e8f8ee;border-color:#64c58a;color:#267448}
+.ionic-opt.bad{background:#fff0f1;border-color:#e97691;color:#a83c4a}
+.ionic-opt:disabled{cursor:default}
+.ionic-fb{max-width:560px;margin:10px auto;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.9}
+.ionic-fb.good{background:#e8f8ee;color:#267448;border:1px solid #b9e5c8}
+.ionic-fb.bad{background:#fff0f1;color:#a83c4a;border:1px solid #f0c5cb}
+.ionic-cols{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:12px 0}
+.ionic-col{width:150px;background:#faf8ff;border:1px solid #e4d9f4;border-radius:16px;padding:10px 8px}
+.ionic-col h4{color:#7056a8;font-size:14px;margin-bottom:8px}
+.ionic-cell{direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:6px;border-radius:10px;padding:5px 9px;margin-bottom:5px;font-size:13px;background:#eee;color:#8a8297}
+.ionic-cell b{font-family:Arial,sans-serif;font-size:16px}
+.ionic-cell i{font-style:normal;font-size:10px;opacity:.7}
+.ionic-cell.p{background:#ffd3e1;color:#a8305e}.ionic-cell.n{background:#e3d8f7;color:#5b4592}
+.ionic-cell.on-p{background:#e9578b;color:#fff}.ionic-cell.on-n{background:#7056a8;color:#fff}
+.ionic-list{max-width:560px;margin:12px auto;text-align:right;display:grid;gap:8px}
+.ionic-item{background:#faf8ff;border:1px solid #e4d9f4;border-radius:14px;padding:11px 14px;font-size:15px;line-height:1.9;animation:ionicIn .5s ease}
+.ionic-name{font-size:clamp(26px,6vw,38px);font-weight:900;margin:14px 0}
+.ionic-name .a{color:#7056a8}.ionic-name .b{color:#e9578b}
+.ionic-score{font-size:20px;font-weight:900;color:#7056a8;margin:14px 0}
+.ionic-qbox{max-width:560px;margin:0 auto 18px;text-align:right}
+@keyframes ionicIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ionic-late{animation:ionicIn .7s ease 2s both}
+.ionic-skip{display:flex;align-items:center;gap:6px;font-size:13px;color:#6f6779;cursor:pointer}
+.ionic-still .ionic-mv,.ionic-still .ionic-g,.ionic-still .ionic-fade{transition:none}
+.ionic-still .ionic-late{animation:none}
+.ionic-blue{color:#2f8fe0}
+.ionic-pt{border-radius:20px;padding:12px 10px;border:2px solid;display:flex;flex-direction:column;align-items:center}
+.ionic-pt.m{background:#fff0f5;border-color:#e9578b}.ionic-pt.nm{background:#f5efff;border-color:#7056a8}
+.ionic-pt h4{font-size:14px;color:#7056a8;margin-bottom:8px}
+.ionic-ptcol{display:flex;flex-direction:column;gap:7px}
+.ionic-pt .element{position:relative;width:58px;height:72px;border-radius:14px;border:1px solid rgba(80,65,100,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7056a8;font-weight:700;user-select:none;cursor:default;direction:rtl}
+.ionic-pt .element:hover{transform:none;box-shadow:none;filter:none}
+.ionic-pt .number{position:absolute;top:6px;left:7px;font-size:9px;opacity:.7}
+.ionic-pt .symbol{font-size:21px;font-weight:800}
+.ionic-pt .name{font-size:10px;margin-top:2px;text-align:center;line-height:1.15;padding:0 2px;word-break:break-word}
+.ionic-pt .alkali{background:#ffd9df}.ionic-pt .alkaline{background:#ffe8b7}.ionic-pt .halogen{background:#d9e7ff}.ionic-pt .nonmetal{background:#d9f4ef}
+.ionic-pt .post-transition{background:#dcefdc}.ionic-pt .metalloid{background:#e9ddff}
+.ionic-n{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:50%;background:#7056a8;color:#fff;text-align:center;font-size:13px;font-weight:800;margin-inline-end:8px}
+.ionic-hero{cursor:pointer;transition:transform .25s,box-shadow .25s;padding:30px 20px}
+.ionic-hero:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(112,86,168,.18)}
+.ionic-icon{width:84px;height:84px;margin:0 auto 14px;border-radius:26px;background:linear-gradient(135deg,#e9578b,#7056a8);display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font-size:34px;font-weight:900;box-shadow:0 12px 26px rgba(112,86,168,.3);direction:ltr;font-family:Arial,sans-serif}
+#ionicPage{display:none;min-height:100vh;padding:24px 16px 20px}
+#ionicPage.active{display:block}
+.ionic-page-inner{width:min(820px,100%);margin:18px auto 0}
+.ionic-page-title{text-align:center;font-size:clamp(26px,5vw,38px);font-weight:900;background:linear-gradient(90deg,#7056a8 20%,#e9578b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+#ionicPage .ionic-stage{padding:30px 22px;min-height:420px;border-radius:26px;box-shadow:0 12px 34px rgba(90,70,120,.09)}
+#ionicPage .ionic-p{font-size:17px;line-height:2.1}
+#ionicPage .ionic-q{font-size:21px}
+#ionicPage .ionic-h{font-size:25px;margin-bottom:16px}
+#ionicPage .ionic-item{font-size:16px}
+#ionicPage .ionic-nav{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#faf9fc 65%,rgba(250,249,252,0));z-index:5;margin-top:10px}
+@media(max-width:520px){#ionicPage{padding:18px 10px 10px}#ionicPage .ionic-stage{padding:22px 14px}}
+@media(max-width:520px){.ionic-two{grid-template-columns:1fr}.ionic-col{width:46%}.ionic-nav .ionic-btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.ionic-mv,.ionic-g,.ionic-fade{transition:none}.ionic-item,.ionic-late{animation:none}}
+.ionic-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ionic-back{border:2px solid #e2d8f2;background:#fff;color:#7056a8;border-radius:16px;padding:11px 18px;min-height:46px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 7px 20px rgba(90,70,120,.08);transition:.2s}
+.ionic-back:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(90,70,120,.13)}
+.ionic-back:focus-visible{outline:3px solid #e9578b;outline-offset:2px}
+#ionicPage{font-family:"Tajawal","Arial",sans-serif;color:#39334b;position:relative;z-index:1}
+#ionicPage *{box-sizing:border-box}
+.ionic-st{animation:ionicIn .6s ease both}
+.ionic-out{transition:opacity 1.2s ease}
+.ionic-draw{stroke-dasharray:220;stroke-dashoffset:220;animation:ionicDraw 1.4s ease forwards}
+@keyframes ionicDraw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.ionic-st{animation:none}.ionic-draw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+
+</style>
+<!-- ===== أنماط أيقونة فلز + فلز ===== -->
+
+<style>
+.ionic-wrap .ionic-hero{display:flex;flex-direction:column;align-items:center}
+.ionic-wrap .ionic-hero .ionic-btn{margin-top:auto}
+.ionic-icon.bd-metal-ic{background:linear-gradient(135deg,#f0a04b,#e9578b)}
+.ionic-icon svg{width:50px;height:50px}
+@keyframes bdDrift{0%{transform:translate(0,0)}50%{transform:translate(var(--dx),var(--dy))}100%{transform:translate(0,0)}}
+.bd-drift{animation:bdDrift 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.bd-drift{animation:none}}
+            #bondPage .ionic-nav{bottom:66px;padding-bottom:10px;}
+            #bondPage{padding-bottom:84px;}
+#bondPage{display:none;min-height:100vh;padding:24px 16px 20px}
+#bondPage.active{display:block}
+#bondPage .ionic-stage{padding:30px 22px;min-height:420px;border-radius:26px;box-shadow:0 12px 34px rgba(90,70,120,.09)}
+#bondPage .ionic-p{font-size:17px;line-height:2.1}
+#bondPage .ionic-q{font-size:21px}
+#bondPage .ionic-h{font-size:25px;margin-bottom:16px}
+#bondPage .ionic-item{font-size:16px}
+#bondPage .ionic-nav{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,#faf9fc 65%,rgba(250,249,252,0));z-index:5;margin-top:10px}
+@media(max-width:520px){#bondPage{padding:18px 10px 10px}#bondPage .ionic-stage{padding:22px 14px}}
+#bondPage{font-family:"Tajawal","Arial",sans-serif;color:#39334b;position:relative;z-index:1}
+#bondPage *{box-sizing:border-box}
+.bd-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 14px}
+.bd-dot{width:30px;height:30px;border-radius:50%;border:2px solid #e2d8f2;background:#fff;color:#7056a8;font:800 12px "Tajawal",Arial,sans-serif;cursor:pointer;padding:0;transition:.2s}
+.bd-dot.done{background:#f3eefb}.bd-dot.on{background:#7056a8;border-color:#7056a8;color:#fff}
+.bd-dot:focus-visible,.bd-chip:focus-visible{outline:3px solid #e9578b;outline-offset:2px}
+.bd-el{opacity:0;transition:opacity .9s ease}
+.bd-show .bd-el,.bd-el.on{opacity:1}
+.bd-cloud{opacity:0;transition:opacity 1.2s}.bd-show .bd-cloud{opacity:1}
+.bd-3d{perspective:800px;overflow:visible}
+.bd-3d svg{overflow:visible;transition:transform 1.2s ease;transform-origin:center}
+.bd-3d.tilt svg{transform:rotateY(-28deg) rotateX(14deg)}
+.bd-row{transition:transform 1.2s ease-in-out}
+.bd-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.bd-chip{border:2px solid #e2d8f2;background:#fff;color:#4d455b;border-radius:14px;padding:9px 14px;min-height:42px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.bd-chip:hover{border-color:#b59bdd}.bd-chip.on{background:#7056a8;border-color:#7056a8;color:#fff}
+.bd-badge{display:inline-block;margin:6px auto;padding:7px 20px;border-radius:30px;background:#e4f8f3;color:#14806a;font-weight:900;font-size:17px;border:1px solid #b7ebde}
+.bd-fadein{opacity:0;transition:opacity .9s ease}.bd-fadein.on{opacity:1}
+.bd-hl1{color:#7056a8;font-weight:900}.bd-hl2{color:#14a387;font-weight:900}.bd-hl3{color:#e9578b;font-weight:900}
+.bd-temp{display:inline-block;margin:6px 0;padding:4px 14px;border-radius:20px;background:#ffe3ec;color:#a8305e;font:900 20px Arial,sans-serif}
+.bd-chart{display:grid;gap:10px;max-width:560px;margin:12px auto;text-align:right}
+.bd-crow{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;font-size:14px}
+.bd-bline{display:flex;align-items:center;gap:8px;direction:rtl;margin:2px 0;font:700 12px Arial,sans-serif;color:#6f6779}
+.bd-bar{display:block;height:13px;border-radius:7px;width:0;transition:width 1.1s ease}
+.bd-bar.m,.bd-legend i.m{background:#7056a8}.bd-bar.b,.bd-legend i.b{background:#e9578b}
+.bd-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;color:#6f6779;margin:6px 0}
+.bd-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:6px;vertical-align:-1px}
+.bd-ac{max-width:520px;margin:12px auto;background:#faf8ff;border:1px solid #e4d9f4;border-radius:18px;padding:14px}
+.bd-stack{display:flex;height:16px;border-radius:9px;overflow:hidden;margin:8px 0;direction:ltr}
+.bd-stack span{display:block}
+.bd-cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bd-cl{display:block;color:#7056a8;margin-bottom:4px}
+.bd-three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bd-tc{background:#faf8ff;border:1px solid #e4d9f4;border-radius:16px;padding:10px 6px;font-size:13px}.bd-tc small{display:block;color:#6f6779;line-height:1.7}
+.bd-glow{opacity:0;transition:opacity .6s}.bd-mini{transition:opacity .5s}
+.bd-mini.on .bd-glow{opacity:1}.bd-mini.on .bd-bulb{fill:#ffd84a}.bd-mini.off{opacity:.55}
+.bd-flowline{opacity:0}.on .bd-flowline{opacity:1;animation:bdDash 1s linear infinite}
+@keyframes bdDash{to{stroke-dashoffset:-28}}
+@keyframes bdFlow{from{transform:translateX(0)}to{transform:translateX(24px)}}
+@keyframes bdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.9)}}
+.on .bd-eg{animation:bdFlow .7s linear infinite}
+svg.on .bd-glow{opacity:1}
+.hot .bd-hg{animation-duration:.55s!important}
+.bd-lel{transform-box:fill-box;transform-origin:center}.bd-lel.pulse{animation:bdPulse .6s ease 2}
+@media(max-width:560px){.bd-cmp{grid-template-columns:1fr}.bd-three{grid-template-columns:1fr}.bd-dot{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.on .bd-eg,.on .bd-flowline{animation:none}.bd-3d svg{overflow:visible;transition:none}}
+
+@media(max-width:600px){#bondPage .ionic-nav{bottom:66px;padding-bottom:10px;}#bondPage{padding-bottom:84px;}}
+</style>
+
+</head>
+<body>
+<section id="mainPage">
+<!-- ===== بطاقة الأيقونة (تظهر في الصفحة الرئيسية) ===== -->
+<div id="homeRow">
+
+<section id="bd-root" class="ionic-wrap" dir="rtl" lang="ar">
+  <div class="ionic-hero" id="bd-metal" data-bd="metal">
+    <div class="ionic-icon bd-metal-ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="#fff" fill-opacity=".92"><circle cx="13" cy="13" r="7"/><circle cx="35" cy="13" r="7"/><circle cx="13" cy="35" r="7"/><circle cx="35" cy="35" r="7"/></g><g fill="#fff"><circle cx="24" cy="13" r="2"/><circle cx="24" cy="35" r="2"/><circle cx="13" cy="24" r="2"/><circle cx="35" cy="24" r="2"/><circle cx="24" cy="24" r="2"/></g></svg></div>
+    <h2>فلز + فلز = ؟</h2>
+    <p>ماذا يحدث عندما يلتقي فلز بفلز آخر؟ اكتشفي بحر الإلكترونات والرابطة الفلزية وسرّ خواص الفلزات والسبائك.</p>
+    <button type="button" class="ionic-btn">ابدئي الرحلة</button>
+  </div>
+</section>
+
+
+</div>
+</section>
+
+<!-- ===== صفحة الرحلة + كل المراحل والمحاكاة والأسئلة (داخل السكربت) ===== -->
+
+<div data-bond-block>
+<section id="bondPage" dir="rtl" lang="ar" aria-label="فلز + فلز = ؟">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="bdG1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#cdb9f5"/><stop offset=".55" stop-color="#8c70c5"/><stop offset="1" stop-color="#5a4396"/></radialGradient>
+<radialGradient id="bdG2" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fbf9ff"/><stop offset=".6" stop-color="#d8cdf0"/><stop offset="1" stop-color="#b3a3da"/></radialGradient>
+<radialGradient id="bdG3" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#c4e6ff"/><stop offset=".55" stop-color="#4fa9ed"/><stop offset="1" stop-color="#2b6fae"/></radialGradient>
+<radialGradient id="bdG4" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#f0fffb"/><stop offset=".5" stop-color="#5fe0c4"/><stop offset="1" stop-color="#1fa98f"/></radialGradient>
+</defs></svg>
+  <div class="ionic-top">
+    <button type="button" class="ionic-back" id="bd-back">← العودة إلى الجدول الدوري</button>
+  </div>
+  <div class="ionic-page-inner">
+    <h2 class="ionic-page-title">فلز + فلز = ؟</h2>
+    <div class="ionic-prog">
+      <div class="ionic-prog-txt" id="bd-prog-txt"></div>
+      <div class="ionic-prog-track"><div class="ionic-prog-bar" id="bd-prog-bar"></div></div>
+    </div>
+    <div class="bd-dots" id="bd-dots"></div>
+    <div class="ionic-stage" id="bd-stage" aria-live="polite"></div>
+    <div class="ionic-nav">
+      <button type="button" class="ionic-btn alt" id="bd-prev" aria-label="الخطوة السابقة">→ السابق</button>
+      <button type="button" class="ionic-btn" id="bd-next" aria-label="الخطوة التالية">التالي ←</button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+'use strict';
+var page=document.getElementById('bondPage');
+document.body.appendChild(page);
+var home=document.getElementById('mainPage');
+var $=function(i){return document.getElementById(i)};
+var S={st:0,sub:0,ans:{},qz:{}},J=null,TK=0;
+var PINK='#e9578b',PURP='#7056a8',BLUE='#4fa9ed',MINT='#2fc5a8',LINE='#c9b8ea';
+
+/* ---------- أدوات عامة ---------- */
+function later(fn,ms){var k=TK;setTimeout(function(){if(k===TK)fn()},ms)}
+function kick(fn){later(fn,90)}
+function mv(id,tr){var e=$(id);if(e)e.style.transform=tr}
+function op(id,v){var e=$(id);if(e)e.style.opacity=v}
+function cls(id,c,on){var e=$(id);if(!e)return;if(e.classList)e.classList[on?'add':'remove'](c);else e.setAttribute('class',on?c:'')}
+function svg(inner,vb,mw){return '<svg viewBox="'+(vb||'0 0 380 200')+'" class="ionic-svg"'+(mw?' style="max-width:'+mw+'px"':'')+' role="img" aria-label="رسم توضيحي">'+inner+'</svg>'}
+function btn(act,t,alt){return '<button type="button" class="ionic-btn'+(alt?' alt':'')+'" data-act="'+act+'">'+t+'</button>'}
+function li(it,s){var h='<div class="ionic-list">';for(var i=0;i<s;i++)h+='<div class="ionic-item"><span class="ionic-n">'+(i+1)+'</span>'+it[i]+'</div>';return h+'</div>'}
+function drift(i){var dx=((i*37)%13-6),dy=((i*53)%11-5),d=2.2+(i%5)*.45,dl=-(i%7)*.4;return '--dx:'+dx+'px;--dy:'+dy+'px;animation-duration:'+d+'s;animation-delay:'+dl+'s'}
+function sphere(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/><circle cx="'+(x-r*.3)+'" cy="'+(y-r*.35)+'" r="'+(r*.38)+'" fill="#fff" fill-opacity=".38"/>'}
+function ion(x,y,r,neg){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+(neg?'bdG3':'bdG1')+')" stroke="'+(neg?'#2f78b8':'#5a4396')+'" stroke-width="1"/>'+
+   '<text x="'+x+'" y="'+y+'" dy="'+(r*.36)+'" text-anchor="middle" font-size="'+Math.round(r*1.15)+'" font-weight="900" fill="#fff" font-family="Arial,sans-serif">'+(neg?'−':'+')+'</text>';
+}
+function atomC(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#bdG2)" stroke="#a998d1" stroke-width="1"/>'}
+function elDot(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="#5fe0c4" fill-opacity=".28"/><circle cx="'+x+'" cy="'+y+'" r="3.2" fill="url(#bdG4)"/>'}
+function el(x,y,i){return '<g class="bd-el" data-info="el" style="transition-delay:'+((i%9)*.12)+'s"><g class="bd-drift" style="'+drift(i)+'">'+elDot(x,y)+'</g></g>'}
+
+/* شبكة سداسية */
+var CFG={rows:4,cols:6,x0:48,y0:34,dx:56,dy:48,r:17};
+function hexPts(c){var a=[];for(var r=0;r<c.rows;r++)for(var k=0;k<c.cols;k++)a.push({x:c.x0+k*c.dx+(r%2?c.dx/2:0),y:c.y0+r*c.dy});return a}
+function gapPts(P,c){
+  var out=[];
+  P.forEach(function(p){out.push({x:p.x+c.dx/2,y:p.y});out.push({x:p.x+c.dx/4,y:p.y+c.dy/2})});
+  return out.filter(function(e){
+    var n=0;P.forEach(function(p){if(Math.hypot(p.x-e.x,p.y-e.y)<c.dx/2+2)n++});return n>=2;
+  });
+}
+function vbOf(c){return '0 0 380 '+(c.y0+(c.rows-1)*c.dy+c.r+8)}
+
+/* ---------- الشبكة: ذرات / أيونات + إلكترونات ---------- */
+function latIons(c,o){
+  var P=hexPts(c),E=gapPts(P,c),h='';
+  if(o.cloud)h+='<rect class="bd-cloud" x="14" y="8" width="352" height="'+(c.y0+(c.rows-1)*c.dy+c.r+4)+'" rx="40" fill="'+BLUE+'" fill-opacity=".10" stroke="'+BLUE+'" stroke-opacity=".35" stroke-dasharray="4 4"/>';
+  P.forEach(function(p){h+='<g data-info="ion">'+ion(p.x,p.y,c.r)+'</g>'});
+  E.forEach(function(e,i){h+=el(e.x,e.y,i)});
+  return h;
+}
+function latAtoms(c,o){
+  var P=hexPts(c),E=gapPts(P,c),h='';
+  if(o.depth)P.forEach(function(p){h+='<circle cx="'+(p.x+14)+'" cy="'+(p.y-12)+'" r="'+(c.r-3)+'" fill="url(#bdG2)" fill-opacity=".38" stroke="#a998d1" stroke-opacity=".4"/>'});
+  P.forEach(function(p,i){
+    if(o.release){
+      h+='<g id="bd-n'+i+'" class="ionic-out">'+atomC(p.x,p.y,c.r)+'</g><g id="bd-p'+i+'" class="ionic-out" style="opacity:0">'+ion(p.x,p.y,c.r)+'</g>';
+    }else h+=atomC(p.x,p.y,c.r);
+  });
+  if(o.nb){
+    var ci=o.nb,cp=P[ci],ring='';
+    P.forEach(function(p,i){if(i!==ci&&Math.hypot(p.x-cp.x,p.y-cp.y)<c.dx*1.05)ring+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(c.r+4)+'" fill="none" stroke="'+PINK+'" stroke-width="2.4" stroke-dasharray="4 3"/>'});
+    h+='<g id="bd-nb" class="ionic-out" style="opacity:0">'+ring+'<circle cx="'+cp.x+'" cy="'+cp.y+'" r="'+(c.r+4)+'" fill="'+PINK+'" fill-opacity=".18" stroke="'+PINK+'" stroke-width="3"/></g>';
+  }
+  if(o.valence||o.release){
+    P.forEach(function(p,i){
+      h+='<g id="bd-v'+i+'" class="ionic-mv" style="transform:translate(0px,0px)"><g>'+elDot(p.x+12,p.y-12)+'</g></g>';
+    });
+  }
+  return h;
+}
+function releaseMove(c){
+  var P=hexPts(c),E=gapPts(P,c);
+  P.forEach(function(p,i){
+    var t=E[(i*5+3)%E.length];
+    op('bd-n'+i,0);op('bd-p'+i,1);
+    mv('bd-v'+i,'translate('+(t.x-(p.x+12))+'px,'+(t.y-(p.y-12))+'px)');
+  });
+  later(function(){
+    P.forEach(function(p,i){var v=$('bd-v'+i);if(v&&v.firstChild){v.firstChild.setAttribute('class','bd-drift');v.firstChild.setAttribute('style',drift(i))}});
+  },1800);
+}
+
+/* ---------- طرق: طبقات أيونات ---------- */
+function layers(p,ionic){
+  var cols=6,rows=4,x0=50,dx=50,y0=104,dy=40,r=14,h='';
+  if(!ionic)h+='<rect x="22" y="84" width="336" height="162" rx="26" fill="'+BLUE+'" fill-opacity=".10" stroke="'+BLUE+'" stroke-opacity=".3" stroke-dasharray="4 4"/>';
+  for(var i=0;i<rows;i++){
+    h+='<g id="bd-'+p+'r'+i+'" class="bd-row">';
+    for(var k=0;k<cols;k++)h+=ion(x0+k*dx,y0+i*dy,r,ionic&&((i+k)%2===1));
+    h+='</g>';
+  }
+  if(!ionic){
+    var n=0;
+    for(var a=0;a<rows;a++)for(var b=0;b<cols;b++){
+      if(b<cols-1&&(a+b)%2===0){h+='<g class="bd-drift" style="'+drift(n)+'">'+elDot(x0+b*dx+dx/2,y0+a*dy)+'</g>';n++}
+      if(a<rows-1&&b<cols-1&&(a+b)%2===1){h+='<g class="bd-drift" style="'+drift(n)+'">'+elDot(x0+b*dx+dx/2,y0+a*dy+dy/2)+'</g>';n++}
+    }
+  }else{
+    var z='M 40 124',q;for(q=0;q<12;q++)z+=' l 13 -8 l 13 16';
+    h+='<path id="bd-'+p+'rep" d="'+z.replace('M 40 124 l 13 -8','M 40 124 l 13 -8')+'" fill="none" stroke="#d6455d" stroke-width="2.6" stroke-linejoin="round" style="opacity:0;transition:opacity .5s"/>';
+  }
+  h+='<g id="bd-'+p+'ham" style="transform:translate(0px,0px);transition:transform .35s ease-in"><rect x="183" y="2" width="14" height="40" rx="6" fill="#b79a7c"/><rect x="146" y="36" width="88" height="30" rx="8" fill="#8b819b"/><rect x="146" y="36" width="88" height="9" rx="4" fill="#fff" fill-opacity=".28"/></g>';
+  return svg(h,'0 0 380 250',420);
+}
+function strike(p,ionic){
+  mv('bd-'+p+'ham','translate(0px,22px)');
+  later(function(){
+    var e=$('bd-'+p+'ham');if(e)e.style.transition='transform .6s ease-out';mv('bd-'+p+'ham','translate(0px,0px)');
+    mv('bd-'+p+'r0','translate(50px,0px)');
+    if(!ionic)mv('bd-'+p+'r1','translate(25px,0px)');
+  },380);
+  later(function(){
+    if(ionic){op('bd-'+p+'rep',1);mv('bd-'+p+'r0','translate(50px,-16px)')}
+    cls('bd-'+p+'cap','on',true);
+  },1700);
+}
+
+/* ---------- جداول الكتاب ---------- */
+var MB=[['الليثيوم',180,1347],['القصدير',232,2623],['الألومنيوم',660,2467],['الباريوم',727,1850],['الفضة',961,2155],['النحاس',1083,2570]];
+function chart(){
+  var h='<div class="bd-chart" id="bd-chart">';
+  MB.forEach(function(r,i){
+    h+='<div class="bd-crow"><b>'+r[0]+'</b><div><div class="bd-bline"><span class="bd-bar m" data-w="'+(r[1]/2700*100)+'"></span><bdi dir="ltr">'+r[1]+'</bdi></div><div class="bd-bline"><span class="bd-bar b" data-w="'+(r[2]/2700*100)+'"></span><bdi dir="ltr">'+r[2]+'</bdi></div></div></div>';
+  });
+  return h+'</div><div class="bd-legend"><span><i class="m"></i>درجة الانصهار °C</span><span><i class="b"></i>درجة الغليان °C</span></div>';
+}
+function growBars(){
+  var a=document.querySelectorAll('#bd-chart .bd-bar');
+  for(var i=0;i<a.length;i++)a[i].style.width=a[i].getAttribute('data-w')+'%';
+}
+
+/* ---------- السبائك (جدول 3-12) ---------- */
+var AL={
+ fe:{n:'الحديد الصلب',c:[['Fe','حديد',96.5,'#8d97ab',15],['C','كربون',3.5,'#3b3548',6]],lab:['96–97% Fe','3–4% C'],u:'القوالب',x:'حديد مخلوط بعنصر آخر على الأقل. وفي الحديد الصلب يدخل الكربون وهو لافلز.'},
+ br:{n:'البراس (النحاس الأصفر)',c:[['Cu','نحاس',78.5,'#d9895a',15],['Zn','زنك',21.5,'#9bb7d4',14]],lab:['67–90% Cu','10–33% Zn'],u:'السباكة، الأدوات العامة، الإضاءة'},
+ bz:{n:'البرونز (النحاس الأحمر)',c:[['Cu','نحاس',82.5,'#d9895a',15],['Zn','زنك',13,'#9bb7d4',14],['Sn','قصدير',9.5,'#c9b37e',17]],lab:['70–95% Cu','1–25% Zn','1–18% Sn'],u:'الأجراس، الميداليات'},
+ ss:{n:'الفولاذ المقاوم للصدأ',c:[['Fe','حديد',76,'#8d97ab',15],['Cr','كروم',16,'#6fbf9c',14],['Ni','نيكل',8,'#b5c7a0',14.5]],lab:['73–79% Fe','14–18% Cr','7–9% Ni'],u:'المغاسل، الأدوات'},
+ au:{n:'الذهب (عيار 10 قراريط)',c:[['Au','ذهب',44,'#f1c84b',15],['Ag','فضة',17,'#cfd3dc',15],['Cu','نحاس',39,'#d9895a',15]],lab:['42% Au','12–20% Ag','37.46% Cu'],u:'المجوهرات (الحلي الذهبية)',x:'العيار 24 ذهب نقي تقريبًا. عيار 21 يعني 21 جزءًا ذهبًا من 24 (≈ 87.5%)، وعيار 18 يعني 18 من 24 (75%).'}
+};
+function alloySvg(k){
+  var d=AL[k],cells=[],i,j,tot=0;
+  d.c.forEach(function(c){tot+=c[2]});
+  var N=21,cnt=d.c.map(function(c){return Math.max(1,Math.round(c[2]/tot*N))});
+  var list=[];d.c.forEach(function(c,ci){if(c[0]==='C')return;for(var t=0;t<cnt[ci];t++)list.push(ci)});
+  while(list.length<N)list.push(0);list=list.slice(0,N);
+  var h='',pos=0;
+  for(i=0;i<3;i++)for(j=0;j<7;j++){
+    var ci=list[(pos*5)%N];pos++;var c=d.c[ci];
+    h+=sphere(34+j*52,32+i*40,c[4],c[3]);
+  }
+  d.c.forEach(function(c,ci){
+    if(c[0]!=='C')return;
+    for(var t=0;t<5;t++)h+=sphere(34+((t*2+1)%6)*52+26,52+(t%2)*40,c[4],c[3]);
+  });
+  return svg(h,'0 0 380 130',420);
+}
+function alloyCard(k){
+  var d=AL[k],tot=0,bar='',leg='';
+  d.c.forEach(function(c){tot+=c[2]});
+  d.c.forEach(function(c,i){
+    bar+='<span style="flex:'+c[2]+';background:'+c[3]+'"></span>';
+    leg+='<span><i style="background:'+c[3]+'"></i>'+c[1]+' <bdi dir="ltr">'+d.lab[i]+'</bdi></span>';
+  });
+  return '<div class="bd-ac"><div class="ionic-h" style="font-size:19px;margin-bottom:6px">'+d.n+'</div>'+alloySvg(k)+
+   '<div class="bd-stack">'+bar+'</div><div class="bd-legend">'+leg+'</div>'+
+   '<p class="ionic-p" style="margin-top:6px"><b>الاستعمال:</b> '+d.u+'</p>'+(d.x?'<div class="ionic-tip">'+d.x+'</div>':'')+'</div>';
+}
+
+/* ---------- دوائر صغيرة ---------- */
+function circuit(){
+  var h='<g id="bd-wire"><path d="M40 40H320V135H40Z" fill="none" stroke="#b9acd6" stroke-width="3" stroke-linejoin="round"/><path class="bd-flowline" d="M40 40H320V135H40Z" fill="none" stroke="'+MINT+'" stroke-width="3" stroke-linejoin="round" stroke-dasharray="2 12" stroke-linecap="round"/></g>';
+  h+='<rect x="25" y="70" width="30" height="38" rx="6" fill="#fff" stroke="'+PURP+'" stroke-width="2"/><text x="40" y="84" text-anchor="middle" font-size="16" font-weight="900" fill="'+PURP+'">−</text><text x="40" y="104" text-anchor="middle" font-size="16" font-weight="900" fill="'+PINK+'">+</text>';
+  h+='<clipPath id="bd-clipbar"><rect x="110" y="26" width="140" height="28" rx="8"/></clipPath><rect x="110" y="26" width="140" height="28" rx="8" fill="#ebe7f3" stroke="#a998d1" stroke-width="1.5"/>';
+  h+='<g clip-path="url(#bd-clipbar)">';
+  for(var i=0;i<12;i++)h+='<g class="bd-eg bd-drift" style="'+drift(i)+'">'+elDot(116+(i%6)*24,34+Math.floor(i/6)*14)+'</g>';
+  h+='</g>';
+  h+='<text x="180" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#6f6779">قطعة فلز</text>';
+  h+='<circle class="bd-glow" cx="320" cy="88" r="34" fill="#ffd84a" fill-opacity=".45"/><circle id="bd-bulb" cx="320" cy="88" r="17" fill="#ece8f4" stroke="#a998d1" stroke-width="2"/><path d="M312 94 q4 -14 8 0 q4 -14 8 0" fill="none" stroke="#8b819b" stroke-width="2"/>';
+  return svg(h,'0 0 360 160',440);
+}
+function heatBar(){
+  var h='<defs><linearGradient id="bdHeat" x1="0" x2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".6" stop-color="#ffb347"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></linearGradient><clipPath id="bd-hclip"><rect x="70" y="60" width="270" height="44" rx="12"/></clipPath></defs>';
+  h+='<rect x="70" y="60" width="270" height="44" rx="12" fill="#ebe7f3" stroke="#a998d1" stroke-width="1.5"/>';
+  h+='<g clip-path="url(#bd-hclip)"><rect id="bd-heat" x="70" y="60" width="0" height="44" fill="url(#bdHeat)" style="transition:width 4s linear"/>';
+  for(var i=0;i<16;i++)h+='<g class="bd-hg bd-drift" style="'+drift(i)+'">'+elDot(86+(i%8)*32,72+Math.floor(i/8)*22)+'</g>';
+  h+='</g>';
+  h+='<path d="M28 108 q-14 -20 0 -40 q4 14 14 14 q-2 -10 8 -18 q14 24 4 44 q-12 12 -26 0z" fill="#ff7a3d"/><path d="M34 106 q-6 -12 2 -22 q8 10 4 22z" fill="#ffd84a"/>';
+  h+='<text x="205" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#6f6779">انتقال الطاقة الحرارية ←</text>';
+  return svg(h,'0 0 380 140',460);
+}
+function lightScene(){
+  var h='<defs><linearGradient id="bdSlab" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f1fa"/><stop offset="1" stop-color="#b9b1cf"/></linearGradient><clipPath id="bd-sclip"><rect x="60" y="120" width="260" height="46" rx="10"/></clipPath></defs>';
+  h+='<rect x="60" y="120" width="260" height="46" rx="10" fill="url(#bdSlab)" stroke="#a998d1" stroke-width="1.5"/>';
+  h+='<g clip-path="url(#bd-sclip)"><rect id="bd-shine" x="-60" y="116" width="46" height="60" fill="#fff" fill-opacity=".75" transform="skewX(-24)" style="transition:transform 1.6s ease-in 1.6s"/></g>';
+  for(var i=0;i<8;i++)h+='<g class="bd-lel" id="bd-le'+i+'">'+elDot(86+i*30,132)+'</g>';
+  h+='<g id="bd-rays"><line id="bd-in" x1="70" y1="20" x2="170" y2="120" stroke="#f5b50f" stroke-width="5" stroke-linecap="round" style="opacity:0"/><line id="bd-out" x1="170" y1="120" x2="280" y2="14" stroke="#f5b50f" stroke-width="5" stroke-linecap="round" style="opacity:0"/></g>';
+  h+='<text x="64" y="16" font-size="12" font-weight="800" fill="#b98200">الضوء الساقط</text><text x="236" y="12" font-size="12" font-weight="800" fill="#b98200">الضوء المنعكس</text>';
+  return svg(h,'0 0 380 180',460);
+}
+function miniCircuit(kind,id){
+  /* kind: m فلز صلب | is أيوني صلب | il أيوني منصهر/محلول */
+  var h='<path d="M20 20H180V92H20Z" fill="none" stroke="#b9acd6" stroke-width="2.5"/><rect x="62" y="8" width="76" height="26" rx="7" fill="#ebe7f3" stroke="#a998d1"/>';
+  var k;
+  if(kind==='m'){for(k=0;k<6;k++)h+='<g class="bd-eg bd-drift" style="'+drift(k)+'">'+elDot(74+(k%3)*26,16+Math.floor(k/3)*12)+'</g>'}
+  else if(kind==='is'){for(k=0;k<6;k++)h+=ion(75+(k%3)*25,16+Math.floor(k/3)*13,5.4,(k+Math.floor(k/3))%2===1)}
+  else{for(k=0;k<6;k++)h+='<g class="bd-eg bd-drift" style="'+drift(k+3)+'">'+ion(75+(k%3)*25,16+Math.floor(k/3)*13,5.4,(k+Math.floor(k/3))%2===1)+'</g>'}
+  h+='<circle class="bd-glow" cx="180" cy="56" r="26" fill="#ffd84a" fill-opacity=".5"/><circle class="bd-bulb" cx="180" cy="56" r="12" fill="#ece8f4" stroke="#a998d1" stroke-width="2"/>';
+  return '<svg viewBox="0 0 210 100" class="ionic-svg bd-mini" id="'+id+'" data-k="'+kind+'" role="img" aria-label="دائرة كهربائية">'+h+'</svg>';
+}
+
+/* ---------- الأسئلة ---------- */
+var CH={
+ bond:{o:['أيونات موجبة وأيونات سالبة','أيونات موجبة وإلكترونات حرة','ذرات متعادلة فقط'],ok:1,
+  good:'أحسنتِ! الرابطة الفلزية تنشأ من التجاذب بين الأيونات الموجبة للفلز والإلكترونات الحرة.',
+  bad:'ليس تمامًا. الأيونات السالبة تظهر في المركبات الأيونية، أما في الفلز فالتجاذب بين الأيونات الموجبة والإلكترونات الحرة.'}
+};
+function ch(id){
+  var d=CH[id],a=S.ans[id],h='<div class="ionic-opts" role="group">';
+  d.o.forEach(function(t,i){
+    var c='ionic-opt';
+    if(a!==undefined){if(i===d.ok)c+=' ok';else if(i===a)c+=' bad'}
+    h+='<button type="button" class="'+c+'" data-ch="'+id+':'+i+'"'+(a!==undefined?' disabled':'')+'>'+t+'</button>';
+  });
+  h+='</div>';
+  if(a!==undefined)h+='<div class="ionic-fb '+(a===d.ok?'good':'bad')+'">'+(a===d.ok?d.good:d.bad)+'</div>';
+  return h;
+}
+/* [السؤال, الصحيحة, خطأ1, خطأ2, التفسير] */
+var QS=[
+ ['ما الرابطة الفلزية؟','قوة التجاذب بين الأيونات الموجبة للفلز والإلكترونات الحرة في الشبكة الفلزية','انتقال إلكترونات من فلز إلى لافلز','مشاركة ذرتين بزوج من الإلكترونات','الرابطة الفلزية هي قوة التجاذب بين الأيونات الموجبة والإلكترونات الحرة.'],
+ ['مما يتكوّن نموذج بحر الإلكترونات؟','أيونات موجبة محاطة بإلكترونات حرة الحركة','أيونات موجبة وأيونات سالبة متبادلة','ذرات متعادلة فقط','يمثّل النموذج الفلز بأيونات موجبة في شبكة يحيط بها بحر من الإلكترونات الحرة.'],
+ ['لماذا يمكن طرق الفلزات إلى صفائح وسحبها إلى أسلاك؟','تنزلق طبقات الأيونات ويستمر التجاذب مع الإلكترونات الحرة','تتنافر الأيونات المتشابهة فتتفتت الطبقات','تختفي الإلكترونات الحرة عند الطرق','عند الطرق تنزلق الطبقات إلى مواقع جديدة مع بقاء الإلكترونات الحرة تحيط بها.'],
+ ['ما سبب توصيل الفلزات الصلبة للكهرباء؟','حركة الإلكترونات الحرة','حركة الأيونات الموجبة بحرية','وجود أيونات سالبة','الإلكترونات الحرة تتحرك داخل الفلز وتنقل الشحنة الكهربائية.'],
+ ['ما سبب جودة توصيل الفلزات للحرارة؟','تنقل الإلكترونات الحرة الطاقة الحرارية بسرعة','تنتقل الحرارة كجسيم واحد من طرف إلى آخر','لأن الأيونات تتبادل أماكنها بسرعة','الإلكترونات الحرة تنقل الطاقة الحرارية بسرعة خلال الفلز.'],
+ ['ما تفسير بريق الفلزات ولمعانها؟','تتفاعل الإلكترونات الحرة مع الضوء وينعكس جزء كبير منه','لأن الأيونات الموجبة تصدر ضوءًا','لأن الفلز يمتص كل الضوء','الإلكترونات الحرة تمتص الضوء وتطلق الفوتونات فتظهر خاصية البريق واللمعان.'],
+ ['أي العبارات التالية صحيحة؟','للفلزات درجات انصهار مختلفة، والزئبق سائل في درجة حرارة الغرفة','كل الفلزات صلبة في درجة حرارة الغرفة','كل الفلزات لها درجة الانصهار نفسها','تختلف درجات انصهار الفلزات كثيرًا، فالتنجستن ينصهر عند 3422°C بينما الزئبق سائل في الغرفة.'],
+ ['لماذا تكون درجة غليان الفلز أعلى كثيرًا من درجة انصهاره؟','الغليان يتطلب فصل الذرات عن مجموعة الأيونات والإلكترونات الحرة، فيحتاج طاقة كبيرة جدًا','لأن الانصهار يحتاج دائمًا طاقة أكبر','لأن الانصهار والغليان عمليتان متطابقتان','في الانصهار تتحرك الجسيمات بعضها فوق بعض فقط، أما الغليان فيفصلها تمامًا.'],
+ ['لماذا ترتبط الفلزات الانتقالية، مثل الكروم والحديد والنيكل، بروابط فلزية قوية؟','تسهم فيها إلكترونات d إضافة إلى إلكترونات s الخارجية','لأنها لا تحتوي إلكترونات حرة','لأن لها إلكترونًا واحدًا حرًا فقط','كلما زاد عدد الإلكترونات الحرة المشاركة زادت الصلابة والقوة، أما الفلزات القلوية فلها إلكترون واحد وهي لينة.'],
+ ['ما السبيكة؟','خليط من عناصر ذات خواص فلزية، وقد يحوي عنصرًا لافلزيًا مثل الكربون','مركب أيوني صلب','فلز نقي له خواص جديدة','السبيكة خليط يُصنع للحصول على خواص مرغوبة، وقد يدخل فيه لافلز كالكربون.'],
+ ['أي الأزواج التالية صحيح؟','البراس: نحاس وزنك','الحديد الصلب: حديد وزنك','البرونز: ذهب وفضة','البراس (النحاس الأصفر) أساسه النحاس والزنك، والحديد الصلب أساسه الحديد والكربون.'],
+ ['لماذا تتفتت المركبات الأيونية عند طرقها بينما تتشكل الفلزات؟','عند الانزلاق تتقابل أيونات متشابهة الشحنة فتتنافر، أما في الفلز فيستمر التجاذب','لأن المركبات الأيونية لا تحتوي أيونات','لأن الفلزات لا تحتوي أيونات','في المركب الأيوني ينتج الانزلاق تنافرًا بين أيونات متشابهة الشحنة فتنكسر البنية.']
+];
+function quizHtml(){
+  var h='',score=0,done=0;
+  QS.forEach(function(q,qi){
+    var p=qi%3,o=[q[2],q[3]];o.splice(p,0,q[1]);
+    var a=S.qz[qi];
+    h+='<div class="ionic-qbox"><p class="ionic-q">'+(qi+1)+'. '+q[0]+'</p><div class="ionic-opts" role="group">';
+    o.forEach(function(t,i){
+      var c='ionic-opt';
+      if(a!==undefined){if(i===p)c+=' ok';else if(i===a)c+=' bad'}
+      h+='<button type="button" class="'+c+'" data-q="'+qi+':'+i+':'+p+'"'+(a!==undefined?' disabled':'')+'><bdi>'+t+'</bdi></button>';
+    });
+    h+='</div>';
+    if(a!==undefined){done++;if(a===p)score++;h+='<div class="ionic-fb '+(a===p?'good':'bad')+'">'+(a===p?'إجابة صحيحة! ':'إجابة غير صحيحة. ')+q[4]+'</div>'}
+    h+='</div>';
+  });
+  if(done===QS.length)h+='<div class="ionic-score">نتيجتك: '+score+' من '+QS.length+'</div>'+btn('retry','إعادة الاختبار')+' '+btn('home','العودة إلى البداية',1);
+  return h;
+}
+
+var INFO={
+ ion:'<b>الأيونات الموجبة:</b> يمثّل نموذج بحر الإلكترونات الفلز على هيئة أيونات موجبة مرتبة في شبكة، يحيط بها بحر من الإلكترونات حرة الحركة.',
+ el:'<b>الإلكترونات الحرة:</b> تتحرك بسهولة خلال الشبكة الفلزية، ولا ترتبط بذرة محددة.'
+};
+
+/* ============ المراحل ============ */
+var STG=[
+/* 1 */
+{t:'كيف تبدو الفلزات من الداخل؟',n:3,r:function(s){
+  if(s===0)return '<p class="ionic-p">عندما يكون الفلز صلبًا تنتظم ذراته في ترتيب يُسمّى <b>الشبكة البلورية</b>.</p>'+
+    '<div class="bd-3d" id="bd-3d">'+svg(latAtoms(CFG,{depth:1,nb:8}),vbOf(CFG),460)+'</div>'+
+    '<div class="bd-btns">'+btn('tilt','استكشفي الشبكة')+btn('nb','عدّي الجيران',1)+'</div>'+
+    '<div class="ionic-tip" id="bd-nbtxt">تحيط بكل ذرة عادةً 8–12 ذرة مجاورة.</div>';
+  if(s===1)return '<p class="ionic-q">ما الذي يحدث لإلكترونات التكافؤ داخل الفلز؟</p>'+svg(latAtoms(CFG,{valence:1}),vbOf(CFG),460)+'<p class="ionic-p">كل ذرة تملك إلكترونات تكافؤ في مستواها الخارجي. فكّري، ثم اضغطي «التالي».</p>';
+  return '<p class="ionic-p">تتداخل مستويات الطاقة الخارجية للذرات المتجاورة، فتصبح إلكترونات التكافؤ <b>غير متمركزة حول ذرة واحدة</b> وتنتقل بسهولة في الشبكة.</p>'+
+    svg(latAtoms(CFG,{release:1}),vbOf(CFG),460)+
+    '<div class="ionic-tip"><b>بحر الإلكترونات</b> اسم لنموذج علمي يصف الإلكترونات حرة الحركة في الفلز، وليس سائلًا حقيقيًا.</div>'+'<div class="bd-btns">'+btn('replay','أعيدي الحركة',1)+'</div>';
+},after:function(s){if(s===2)kick(function(){releaseMove(CFG)})}},
+
+/* 2 */
+{t:'اكتشفي بحر الإلكترونات',n:1,r:function(){
+  return '<p class="ionic-p">نبدأ بالأيونات الموجبة التي تكوّن الشبكة. أين الإلكترونات؟</p>'+
+   '<div id="bd-sea" class="'+(S.sea?'bd-show':'')+'">'+svg(latIons(CFG,{cloud:1}),vbOf(CFG),460)+'</div>'+
+   '<div class="bd-btns">'+btn('sea','أظهري الإلكترونات')+'</div>'+
+   '<div class="bd-badge bd-fadein'+(S.sea?' on':'')+'" id="bd-badge">بحر الإلكترونات</div>'+
+   '<div class="bd-btns"><button type="button" class="bd-chip" data-info="ion">أيون فلز موجب (+)</button><button type="button" class="bd-chip" data-info="el">إلكترون حر (−)</button></div>'+
+   '<div class="ionic-tip" id="bd-info">اضغطي على أيون أو إلكترون لتعرفي المزيد.</div>'+
+   '<div class="bd-fadein'+(S.sea?' on':'')+'" id="bd-pts">'+li(['الأيونات الموجبة تكوّن الشبكة الفلزية.','الإلكترونات حرة الحركة وغير مرتبطة بذرة محددة.','التجاذب بين الأيونات والإلكترونات يساعد على تماسك الفلز.'],3)+'</div>';
+}},
+
+/* 3 */
+{t:'سر الرابطة الفلزية',n:5,gate:function(s){return s===4?'bond':null},r:function(s){
+  var C={rows:3,cols:6,x0:48,y0:34,dx:56,dy:48,r:17},P=hexPts(C),E=gapPts(P,C),h='',i;
+  var body=P.map(function(p){return '<g>'+ion(p.x,p.y,C.r)+'</g>'}).join('')+E.map(function(e){return elDot(e.x,e.y)}).join('');
+  function lines(idx){
+    var o='';
+    idx.forEach(function(pi,k){var p=P[pi];E.forEach(function(e,j){if(Math.hypot(p.x-e.x,p.y-e.y)<C.dx/2+3)o+='<line class="ionic-draw" style="animation-delay:'+(k*.08+(j%4)*.05)+'s" x1="'+p.x+'" y1="'+p.y+'" x2="'+e.x+'" y2="'+e.y+'" stroke="'+PINK+'" stroke-width="1.8" stroke-linecap="round"/>'})});
+    return o;
+  }
+  if(s===0)return '<p class="ionic-q">ما الذي يجعل هذه الأيونات والإلكترونات متماسكة؟</p>'+svg(body,vbOf(C),460)+'<p class="ionic-p">أوقفنا حركة الإلكترونات لنلاحظ النموذج. فكّري، ثم اضغطي «التالي».</p>';
+  if(s===1)return '<p class="ionic-p">الأيون الموجب يجذب الإلكترونات السالبة المحيطة به.</p>'+svg(body+lines([8]),vbOf(C),460)+'<div class="ionic-tip">الشحنات المختلفة تتجاذب.</div>';
+  if(s===2){var all=[];for(i=0;i<P.length;i++)all.push(i);return '<p class="ionic-p">ويتكرر هذا التجاذب في أجزاء الشبكة كلها فيُمسك الفلز معًا.</p>'+svg(body+lines(all),vbOf(C),460);}
+  if(s===3)return '<p class="ionic-q" style="line-height:2.3">الرابطة الفلزية هي <span class="bd-hl3">قوة التجاذب</span> بين <span class="bd-hl1">الأيونات الموجبة</span> للفلز و<span class="bd-hl2">الإلكترونات الحرة</span> في الشبكة الفلزية.</p>'+
+    '<div class="ionic-tip">هي ليست انتقال إلكترون من ذرة إلى أخرى كما في الرابطة الأيونية.</div>';
+  return '<p class="ionic-q">الرابطة الفلزية تنشأ بسبب التجاذب بين:</p>'+ch('bond');
+}},
+
+/* 4 */
+{t:'تجربة الطرق والسحب',n:2,r:function(s){
+  if(s===0)return '<p class="ionic-p">تتحول الفلزات إلى صفائح عند طرقها، وإلى أسلاك عند سحبها. فلماذا لا تتفتت؟</p>'+layers('m',false)+
+    '<div class="bd-btns">'+btn('hit:m','ابدئي الطرق')+btn('replay','أعيدي التجربة',1)+'</div>'+
+    '<div class="ionic-tip bd-fadein" id="bd-mcap">انزلقت طبقات الأيونات إلى مواقع جديدة، وبقيت الإلكترونات الحرة تتحرك بينها فاستمر التجاذب.</div>';
+  return '<p class="ionic-p">عند الطرق تنزلق طبقات الأيونات إلى مواقع جديدة، وتحافظ الإلكترونات الحرة على التجاذب داخل الشبكة، فلا تنفصل الطبقات بسهولة.</p>'+
+    '<div class="ionic-eq" style="font-family:Tajawal,Arial,sans-serif;direction:rtl;font-size:clamp(17px,4.4vw,24px);line-height:2.2"><span class="bd-hl1">انزلاق الطبقات</span> + <span class="bd-hl3">استمرار التجاذب</span> = <span class="bd-hl2">قابلية الطرق والسحب</span></div>'+
+    '<div class="ionic-tip">هذه محاكاة مبسطة لتفسير السلوك، وليست تصويرًا حرفيًا لكل ما يحدث داخل الفلز.</div>';
+}},
+
+/* 5 */
+{t:'الإلكترونات الحرة تفسّر الخصائص',n:3,r:function(s){
+  if(s===0)return '<h3 class="ionic-h" style="font-size:20px">1. التوصيل الكهربائي</h3>'+circuit()+
+    '<div class="bd-btns">'+btn('circ','شغّلي الدائرة')+'</div>'+
+    '<p class="ionic-p">تتحرك الإلكترونات الحرة بسهولة داخل الفلز، فتنقل الشحنة الكهربائية عند وجود فرق جهد.</p>'+
+    '<div class="ionic-tip">الفلزات موصلات جيدة للكهرباء بسبب وجود الإلكترونات حرة الحركة. وتتحرك الإلكترونات في اتجاه معاكس لاتجاه التيار الاصطلاحي.</div>';
+  if(s===1)return '<h3 class="ionic-h" style="font-size:20px">2. التوصيل الحراري</h3>'+heatBar()+
+    '<div class="bd-btns">'+btn('heat','شاهدي انتقال الحرارة')+'</div>'+
+    '<p class="ionic-p">تنقل الإلكترونات الحرة الطاقة الحرارية بسرعة خلال الفلز، فتُعدّ الفلزات موصلات جيدة للحرارة.</p>'+
+    '<div class="ionic-tip">المنتقل هنا هو الطاقة، وليست الحرارة جسيمًا واحدًا يتحرك من طرف إلى آخر.</div>';
+  return '<h3 class="ionic-h" style="font-size:20px">3. البريق واللمعان</h3>'+lightScene()+
+    '<div class="bd-btns">'+btn('light','سلّطي الضوء')+'</div>'+
+    '<p class="ionic-p">تتفاعل الإلكترونات الحرة مع الضوء الساقط على الفلز بامتصاصه ثم إطلاق الفوتونات، فينعكس جزء كبير من الضوء وتظهر خاصية <b>البريق واللمعان</b>.</p>';
+}},
+
+/* 6 */
+{t:'هل جميع الفلزات متشابهة؟',n:3,r:function(s){
+  if(s===0)return '<div class="ionic-two">'+
+    '<div class="ionic-box p"><div class="big" style="font-size:34px;font-family:Arial">W</div><b>التنجستن</b><div class="bd-temp"><bdi dir="ltr">3422 °C</bdi></div><p class="ionic-p" style="font-size:14px">درجة انصهار مرتفعة جدًا، يُصنع منه فتيل المصباح الكهربائي وبعض أجزاء السفن الفضائية.</p></div>'+
+    '<div class="ionic-box n"><div class="big" style="font-size:34px;font-family:Arial">Hg</div><b>الزئبق</b><div class="bd-temp" style="background:#ede7fa;color:#5b4592">سائل</div><p class="ionic-p" style="font-size:14px">فلز سائل في درجة حرارة الغرفة، يُستعمل في مقاييس درجة الحرارة وأجهزة قياس الضغط الجوي.</p></div></div>'+
+    '<div class="ionic-tip">إذن لا تتساوى الفلزات في درجات انصهارها.</div>';
+  if(s===1)return '<p class="ionic-p">قارني بين درجتي الانصهار والغليان لبعض الفلزات (جدول 3-11):</p>'+chart()+'<div class="ionic-tip">لاحظي أن درجة غليان كل فلز أعلى من درجة انصهاره، وأن درجات الانصهار تختلف كثيرًا من فلز إلى آخر.</div>';
+  return '<div class="ionic-two"><div class="ionic-box p"><b>الانصهار</b><p class="ionic-p" style="font-size:14px">الأيونات والإلكترونات الحرة لا تحتاج إلى طاقة كبيرة جدًا لتتحرك بعضها فوق بعض.</p></div>'+
+   '<div class="ionic-box n"><b>الغليان</b><p class="ionic-p" style="font-size:14px">يجب فصل الذرات عن مجموعة الأيونات والإلكترونات الحرة الأخرى، وهذا يتطلب طاقة كبيرة جدًا.</p></div></div>'+
+   '<div class="ionic-tip">الانصهار والغليان ليسا الشيء نفسه، ولا نقول إن لكل الفلزات درجات انصهار عالية جدًا.</div>';
+},after:function(s){if(s===1)kick(growBars)}},
+
+/* 7 */
+{t:'من أين تأتي قوة بعض الفلزات؟',n:2,r:function(s){
+  function model(k){
+    var h='',i,j,n=0;
+    for(i=0;i<2;i++)for(j=0;j<3;j++){
+      var x=56+j*60,y=44+i*58;h+=ion(x,y,17);
+    }
+    var cnt=k==='na'?1:3;
+    for(i=0;i<2;i++)for(j=0;j<3;j++)for(var t=0;t<cnt;t++){
+      var a=(t/cnt)*Math.PI*2+.6;
+      h+='<g class="bd-el on bd-hit" style="--dx:'+((n%3)-1)*3+'px"><g class="bd-drift" style="'+drift(n)+'">'+elDot(56+j*60+Math.cos(a)*29,44+i*58+Math.sin(a)*29)+'</g></g>';n++;
+    }
+    return svg(h,'0 0 230 120',230);
+  }
+  if(s===0)return '<p class="ionic-p">قارني بين فلز قلوي (الصوديوم Na) وفلز انتقالي (الكروم Cr):</p>'+
+   '<div class="ionic-two"><div class="ionic-box n"><b>الصوديوم Na</b>'+model('na')+'<p class="ionic-p" style="font-size:14px">إلكترون واحد حر الحركة لكل ذرة، من المستوى <bdi dir="ltr">s¹</bdi>.</p></div>'+
+   '<div class="ionic-box p"><b>الكروم Cr</b>'+model('cr')+'<p class="ionic-p" style="font-size:14px">تسهم إلكترونات <bdi dir="ltr">s</bdi> و<bdi dir="ltr">d</bdi> معًا في الترابط.</p></div></div>'+
+   '<div class="ionic-tip">عدد الإلكترونات في الرسم للتوضيح فقط.</div>';
+  return '<p class="ionic-p">في الفلزات الانتقالية لا تقتصر الإلكترونات الحرة على إلكترونات المستوى <bdi dir="ltr">s</bdi> الخارجي، بل تشمل أيضًا إلكترونات المستوى <bdi dir="ltr">d</bdi>.</p>'+
+   '<p class="ionic-p">وكلما زاد عدد الإلكترونات الحرة المشاركة زادت <b>الصلابة والقوة</b>. لذلك توجد الروابط الفلزية القوية في الكروم والحديد والنيكل، بينما الفلزات القلوية لينة.</p>'+
+   '<div class="ionic-tip">لا نعمّم: ليست كل الفلزات الانتقالية متشابهة، وعدد الإلكترونات وحده لا يفسّر كل خصائصها.</div>';
+}},
+
+/* 8 */
+{t:'السبائك',n:2,r:function(s){
+  if(s===0)return '<p class="ionic-p"><b>السبيكة</b> خليط من العناصر ذات الخواص الفلزية الفريدة، يُصنع للحصول على خواص مرغوبة تختلف قليلًا عن خواص عناصره.</p>'+
+   '<p class="ionic-p">تدخل عناصر مختلفة إلى الشبكة الفلزية، وقد يكون أحدها لافلزًا مثل الكربون.</p>'+
+   '<div class="ionic-tip">مثال: الفولاذ حديد مخلوط بعنصر آخر على الأقل، تبقى فيه بعض خواص الحديد وتظهر خواص إضافية، منها أنه أكثر قوة.</div>';
+  var keys=['fe','br','bz','ss','au'],cur=S.alloy||'fe';
+  return '<p class="ionic-p">اختاري سبيكة لتري مكوناتها واستعمالها:</p><div class="bd-btns">'+keys.map(function(k){return '<button type="button" class="bd-chip'+(k===cur?' on':'')+'" data-alloy="'+k+'">'+AL[k].n+'</button>'}).join('')+'</div><div id="bd-alloy">'+alloyCard(cur)+'</div>'+
+   '<div class="ionic-tip">الرسم توضيحي: يبيّن اختلاف أحجام الذرات داخل الشبكة، وليس ترتيبًا حقيقيًا.</div>';
+}},
+
+/* 9 */
+{t:'هل تتذكرين الفرق؟',n:3,r:function(s){
+  if(s===0){
+    var h='',i,j;
+    for(i=0;i<3;i++)for(j=0;j<5;j++)h+=ion(34+j*40,28+i*36,13,(i+j)%2===1);
+    var A=svg(h,'0 0 240 110',250);
+    var C={rows:3,cols:4,x0:30,y0:28,dx:54,dy:36,r:13},P=hexPts(C),E=gapPts(P,C),m='';
+    P.forEach(function(p){m+=ion(p.x,p.y,C.r)});E.forEach(function(e,k){m+='<g class="bd-drift" style="'+drift(k)+'">'+elDot(e.x,e.y)+'</g>'});
+    var B=svg(m,'0 0 240 110',250);
+    return '<div class="ionic-two"><div class="ionic-box n"><b>الرابطة الأيونية</b>'+A+'<p class="ionic-p" style="font-size:14px">تجاذب كهروستاتيكي بين الأيونات الموجبة والسالبة، المرتبة بأنماط متكررة وبالتناوب.</p></div>'+
+     '<div class="ionic-box p"><b>الرابطة الفلزية</b>'+B+'<p class="ionic-p" style="font-size:14px">تجاذب بين الأيونات الموجبة والإلكترونات الحرة الحركة.</p></div></div>';
+  }
+  if(s===1)return '<p class="ionic-p">اطرقي كلًّا منهما وراقبي ما يحدث:</p><div class="bd-cmp">'+
+    '<div><b class="bd-cl">فلز</b>'+layers('a',false)+'<div class="bd-btns">'+btn('hit:a','اطرقي الفلز')+'</div><div class="ionic-tip bd-fadein" id="bd-acap">الطبقات انزلقت والتجاذب مستمر.</div></div>'+
+    '<div><b class="bd-cl">مركب أيوني</b>'+layers('b',true)+'<div class="bd-btns">'+btn('hit:b','اطرقي المركب الأيوني')+'</div><div class="ionic-tip bd-fadein" id="bd-bcap" style="background:#fff0f1;color:#a83c4a">تقابلت أيونات متشابهة الشحنة فتنافرت وتفتتت البنية.</div></div></div>';
+  return '<p class="ionic-p">وماذا عن التوصيل الكهربائي؟</p><div class="bd-three">'+
+    '<div class="bd-tc"><b>فلز صلب</b>'+miniCircuit('m','bd-c1')+'<small>الإلكترونات الحرة تتحرك</small></div>'+
+    '<div class="bd-tc"><b>مركب أيوني صلب</b>'+miniCircuit('is','bd-c2')+'<small>الأيونات مقيدة في مواقعها</small></div>'+
+    '<div class="bd-tc"><b>أيوني منصهر أو مذاب</b>'+miniCircuit('il','bd-c3')+'<small>الأيونات تتحرك</small></div></div>'+
+    '<div class="bd-btns">'+btn('conduct','جرّبي التوصيل')+'</div><div class="ionic-tip bd-fadein" id="bd-ccap">الفلز الصلب يوصل الكهرباء، والمركب الأيوني الصلب لا يوصلها عادةً، أما المنصهر أو المحلول المائي فيوصلها لأن أيوناته قادرة على الحركة.</div>';
+}},
+
+/* 10 */
+{t:'هل اكتشفتِ أسرار الفلزات؟',n:1,quiz:true,notitle:false,r:function(){return quizHtml()}}
+];
+
+/* ============ المحرك ============ */
+function dots(){
+  var h='';
+  STG.forEach(function(g,i){h+='<button type="button" class="bd-dot'+(i===S.st?' on':(i<S.st?' done':''))+'" data-go="'+i+'" aria-label="المرحلة '+(i+1)+': '+g.t+'">'+(i+1)+'</button>'});
+  $('bd-dots').innerHTML=h;
+}
+function go(){
+  TK++;
+  var g=STG[S.st],T=STG.length;
+  $('bd-stage').innerHTML='<h3 class="ionic-h">'+g.t+'</h3>'+g.r(S.sub);
+  $('bd-prog-bar').style.width=Math.round((S.st+(S.sub+1)/g.n)/T*100)+'%';
+  $('bd-prog-txt').textContent='المرحلة '+(S.st+1)+' من '+T+' — '+g.t;
+  $('bd-prev').disabled=(S.st===0&&S.sub===0);
+  $('bd-next').style.display=g.quiz?'none':'';
+  var gk=g.gate&&g.gate(S.sub);
+  $('bd-next').disabled=!!(gk&&S.ans[gk]===undefined);
+  dots();
+  if(g.after)g.after(S.sub);
+}
+function top(){window.scrollTo({top:0,behavior:'smooth'})}
+function next(){var n=STG[S.st].n;if(S.sub<n-1)S.sub++;else if(S.st<STG.length-1){S.st++;S.sub=0}go();top()}
+function prev(){if(S.sub>0)S.sub--;else if(S.st>0){S.st--;S.sub=STG[S.st].n-1}go();top()}
+function openPage(){
+  S={st:0,sub:0,ans:{},qz:{},sea:false,alloy:'fe'};
+  home.style.display='none';page.classList.add('active');
+  window.scrollTo(0,0);go();
+  try{history.pushState({bond:1},'')}catch(e){}
+}
+function closePage(){TK++;page.classList.remove('active');home.style.display='block';window.scrollTo(0,0)}
+Array.prototype.forEach.call(document.querySelectorAll('[data-bd]'),function(c){c.addEventListener('click',openPage)});
+$('bd-back').addEventListener('click',function(){if(history.state&&history.state.bond)history.back();else closePage()});
+window.addEventListener('popstate',function(e){if(page.classList.contains('active')&&!(e.state&&e.state.bond))closePage()});
+$('bd-next').addEventListener('click',next);
+$('bd-prev').addEventListener('click',prev);
+
+function setInfo(k){var e=$('bd-info');if(e)e.innerHTML=INFO[k]}
+function conduct(){
+  [['bd-c1',1],['bd-c2',0],['bd-c3',1]].forEach(function(a){
+    var e=$(a[0]);if(!e)return;
+    if(a[1]){e.classList.add('on')}else{e.classList.add('off')}
+  });
+  cls('bd-ccap','on',true);
+}
+function ray(id,delay){
+  var e=$(id);if(!e)return;
+  e.classList.remove('ionic-draw');e.style.opacity=1;e.style.animationDelay=delay+'s';
+  void e.getBoundingClientRect();e.classList.add('ionic-draw');
+}
+function light(){
+  ray('bd-in',0);ray('bd-out',1.2);
+  for(var i=0;i<8;i++){(function(i){var e=$('bd-le'+i);if(e){e.classList.remove('pulse');void e.getBoundingClientRect();e.style.animationDelay=(0.9+i*.05)+'s';e.classList.add('pulse')}})(i)}
+  var s=$('bd-shine');if(s){s.style.transition='none';s.style.transform='skewX(-24deg) translateX(0px)';void s.getBoundingClientRect();s.style.transition='transform 1.6s ease-in 1.6s';s.style.transform='skewX(-24deg) translateX(420px)'}
+}
+$('bd-stage').addEventListener('click',function(ev){
+  var t=ev.target;
+  var a=t.closest('[data-alloy]');
+  if(a){S.alloy=a.getAttribute('data-alloy');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-alloy]'),function(b){b.classList.toggle('on',b===a)});
+    $('bd-alloy').innerHTML=alloyCard(S.alloy);return}
+  var inf=t.closest('[data-info]');
+  if(inf&&$('bd-info')){setInfo(inf.getAttribute('data-info'));return}
+  var b=t.closest('[data-ch],[data-q],[data-act]');
+  if(!b)return;
+  if(b.dataset.ch){var p=b.dataset.ch.split(':');S.ans[p[0]]=+p[1];go();return}
+  if(b.dataset.q){var q=b.dataset.q.split(':');S.qz[+q[0]]=+q[1];go();return}
+  var act=b.dataset.act;
+  if(act==='replay'){go();return}
+  if(act==='retry'){S.qz={};go();return}
+  if(act==='home'){S={st:0,sub:0,ans:{},qz:{},sea:false,alloy:'fe'};go();top();return}
+  if(act==='tilt'){var d=$('bd-3d');if(d)d.classList.toggle('tilt')}
+  else if(act==='nb'){var n=$('bd-nb');if(n){var on=n.style.opacity!=='1';n.style.opacity=on?1:0;var x=$('bd-nbtxt');if(x)x.innerHTML=on?'في المستوى الواحد نرى هنا <b>6</b> جيران. وفي الشبكة ثلاثية الأبعاد يصل العدد إلى <b>8–12</b> ذرة.':'تحيط بكل ذرة عادةً 8–12 ذرة مجاورة.'}}
+  else if(act==='sea'){S.sea=true;cls('bd-sea','bd-show',true);cls('bd-badge','on',true);cls('bd-pts','on',true)}
+  else if(act==='circ'){var c=$('bd-wire');var sv=c&&c.closest('svg');if(sv){var on2=!sv.classList.contains('on');sv.classList.toggle('on',on2);var bu=$('bd-bulb');if(bu)bu.setAttribute('fill',on2?'#ffd84a':'#ece8f4');b.textContent=on2?'أطفئي الدائرة':'شغّلي الدائرة'}}
+  else if(act==='heat'){var h=$('bd-heat');if(h){var sv2=h.closest('svg');h.style.transition='none';h.setAttribute('width',0);void h.getBoundingClientRect();h.style.transition='width 4s linear';h.setAttribute('width',270);sv2.classList.add('hot')}}
+  else if(act==='light')light();
+  else if(act==='conduct')conduct();
+  else if(act.indexOf('hit:')===0){var pp=act.split(':')[1];
+    b.disabled=true;
+    strike(pp,pp==='b');
+  }
+});
+$('bd-dots').addEventListener('click',function(ev){
+  var d=ev.target.closest('[data-go]');if(!d)return;
+  S.st=+d.getAttribute('data-go');S.sub=0;go();top();
+});
+})();
+
+</script>
+</div>
+
+</body>
+</html>
